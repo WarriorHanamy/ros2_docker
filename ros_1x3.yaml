@@ -1,0 +1,11 @@
+session_name: ros_1x3
+windows:
+  - name: workspace
+    layout: even-horizontal
+    panes:
+      - shell_command:
+          - cd $HOME/ros_test
+      - shell_command:
+          - cd $HOME/ros_test
+      - shell_command:
+          - cd $HOME/ros_test

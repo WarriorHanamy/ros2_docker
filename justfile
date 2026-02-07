@@ -18,3 +18,9 @@ enter_ros_2:
 
 enter_ros_3:
     docker exec -it ros_3 bash
+
+build:
+    docker build --network=host -t ros2_docker .
+
+run:
+    docker run -it --rm --name ros_production ros2_docker bash

@@ -1,0 +1,13 @@
+session_name: ros_2x2
+windows:
+  - name: workspace
+    layout: tiled
+    panes:
+      - shell_command:
+          - cd $HOME/ros_test
+      - shell_command:
+          - cd $HOME/ros_test
+      - shell_command:
+          - cd $HOME/ros_test
+      - shell_command:
+          - cd $HOME/ros_test
