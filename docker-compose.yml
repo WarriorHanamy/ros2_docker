@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  ros_1:
+    image: osrf/ros:humble-desktop
+    container_name: ros_1
+    networks:
+      ros_internal:
+        ipv4_address: 172.20.0.10
+    volumes:
+      - ./fastdds.xml:/fastdds.xml:ro
+    environment:
+      - FASTRTPS_DEFAULT_PROFILES_FILE=/fastdds.xml
+    command: tail -f /dev/null
+
+  ros_2:
+    image: osrf/ros:humble-desktop
+    container_name: ros_2
+    networks:
+      ros_internal:
+        ipv4_address: 172.20.0.11
+    volumes:
+      - ./fastdds.xml:/fastdds.xml:ro
+    environment:
+      - FASTRTPS_DEFAULT_PROFILES_FILE=/fastdds.xml
+    command: tail -f /dev/null
+
+  ros_3:
+    image: osrf/ros:humble-desktop
+    container_name: ros_3
+    networks:
+      ros_internal:
+        ipv4_address: 172.20.0.12
+    volumes:
+      - ./fastdds.xml:/fastdds.xml:ro
+    environment:
+      - FASTRTPS_DEFAULT_PROFILES_FILE=/fastdds.xml
+    command: tail -f /dev/null
+
+networks:
+  ros_internal:
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.20.0.0/24
